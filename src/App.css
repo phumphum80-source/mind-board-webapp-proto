@@ -1,0 +1,352 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-background: #faf9f6;
+    --color-on-background: #1b1c1a;
+    --color-surface-container-lowest: #ffffff;
+    --color-surface-container-low: #f4f3f0;
+    --color-surface-container: #efeeeb;
+    --color-surface-container-high: #e9e8e5;
+    --color-surface-container-highest: #e3e2df;
+
+    --color-on-surface: #1b1c1a;
+    --color-on-surface-variant: #48454e;
+    --color-outline: #79757e;
+    --color-outline-variant: #cac4ce;
+    
+    /* Grid Paper Dot Color (Light Mode: 10% opacity brand lavender) */
+    --color-grid-line: rgba(98, 89, 129, 0.10);
+  }
+
+  .dark {
+    --color-background: #121312; 
+    --color-on-background: #faf9f6;
+    --color-surface-container-lowest: #1d1f1d;
+    --color-surface-container-low: #242624;
+    --color-surface-container: #2b2e2b;
+    --color-surface-container-high: #333633;
+    --color-surface-container-highest: #3b3e3b;
+
+    --color-on-surface: #faf9f6;
+    --color-on-surface-variant: #cac4ce;
+    --color-outline: #cac4ce;
+    --color-outline-variant: #79757e;
+    
+    /* Grid Paper Dot Color (Dark Mode: 6% opacity light lavender) */
+    --color-grid-line: rgba(204, 192, 238, 0.06);
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto !important;
+  }
+
+  body {
+    background-color: var(--color-background);
+    /* Radial gradient with 1px sharp dots and low-opacity noise SVG to prevent fuzzy artifacts */
+    background-image: 
+      radial-gradient(var(--color-grid-line) 1px, transparent 1px),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+    background-size: 28px 28px, auto; /* Slightly wider spacing for visual breathing room */
+    color: var(--color-on-background);
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  
+  .dark body {
+    background-image: 
+      radial-gradient(var(--color-grid-line) 1px, transparent 1px),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+  }
+}
+
+@layer utilities {
+  .elegant-shadow {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+  }
+  .sticker-shadow {
+    box-shadow: 2px 2px 0px 0px rgba(0,0,0,0.1);
+  }
+  .dark .sticker-shadow {
+    box-shadow: 2px 2px 0px 0px rgba(255,255,255,0.08);
+  }
+  .wavy-divider {
+    height: 12px;
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='12' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 6 Q 25 0, 50 6 T 100 6' stroke='%23cac4ce' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+  }
+  .kitsch-rotation-1 { transform: rotate(-2deg); }
+  .kitsch-rotation-2 { transform: rotate(1deg); }
+  .kitsch-rotation-3 { transform: rotate(-1deg); }
+  
+  .font-gowun-dodum,
+  .font-gowun-dodum *:not(.material-symbols-outlined) {
+    font-family: 'Gowun Dodum', sans-serif !important;
+  }
+  
+  /* 4 Unified Pastel Colors (Light: Soft Transparent, Dark: Rich Solid Pastel) */
+  .kitsch-bg-lavender { background-color: rgba(98, 89, 129, 0.13) !important; }
+  .kitsch-bg-teal { background-color: rgba(59, 102, 99, 0.13) !important; }
+  .kitsch-bg-lemon { background-color: rgba(99, 96, 55, 0.13) !important; }
+  .kitsch-bg-peach { background-color: rgba(197, 122, 101, 0.13) !important; }
+
+  /* Using Solid Rich Pastel-Darks in Dark Mode for High Contrast and Distinguishability */
+  .dark .kitsch-bg-lavender { background-color: #2b2836 !important; }
+  .dark .kitsch-bg-teal { background-color: #202b29 !important; }
+  .dark .kitsch-bg-lemon { background-color: #2b2a21 !important; }
+  .dark .kitsch-bg-peach { background-color: #312320 !important; }
+
+  /* Masking Tape Effect (Torn Paper Edges) */
+  .kitsch-masking-tape {
+    clip-path: polygon(
+      0px 0%, 
+      5px 8%, 
+      2px 16%, 
+      6px 24%, 
+      1px 32%, 
+      5px 40%, 
+      3px 48%, 
+      6px 56%, 
+      2px 64%, 
+      4px 72%, 
+      0px 80%, 
+      5px 88%, 
+      1px 96%, 
+      4px 100%, 
+      calc(100% - 4px) 100%, 
+      calc(100% - 1px) 92%, 
+      calc(100% - 6px) 84%, 
+      calc(100% - 2px) 76%, 
+      calc(100% - 5px) 68%, 
+      calc(100% - 1px) 60%, 
+      calc(100% - 6px) 52%, 
+      calc(100% - 3px) 44%, 
+      calc(100% - 5px) 36%, 
+      calc(100% - 1px) 28%, 
+      calc(100% - 6px) 20%, 
+      calc(100% - 2px) 12%, 
+      calc(100% - 4px) 4%, 
+      100% 0%
+    ) !important;
+    border-radius: 1px !important;
+    box-shadow: inset 0 0 4px rgba(255, 255, 255, 0.3) !important;
+    backdrop-filter: blur(0.5px);
+    opacity: 0.9;
+  }
+
+  /* Warm Paper Highlighter (Faded Lemon Yellow) */
+  .kitsch-highlighter {
+    background: linear-gradient(180deg, transparent 45%, rgba(231, 225, 174, 0.75) 45%) !important;
+    padding: 0px 4px !important;
+    border-radius: 2px !important;
+  }
+  .dark .kitsch-highlighter {
+    background: linear-gradient(180deg, transparent 45%, rgba(99, 96, 55, 0.5) 45%) !important;
+  }
+
+  /* ========================================================
+     WEB ACCESSIBILITY: HIGH CONTRAST DARK MODE OVERRIDES
+     ======================================================== */
+  .high-contrast {
+    --color-background: #000000 !important;
+    --color-on-background: #ffffff !important;
+    --color-surface-container-lowest: #000000 !important;
+    --color-surface-container-low: #000000 !important;
+    --color-surface-container: #000000 !important;
+    --color-surface-container-high: #000000 !important;
+    --color-surface-container-highest: #000000 !important;
+
+    --color-on-surface: #ffffff !important;
+    --color-on-surface-variant: #ffff00 !important; /* High contrast yellow descriptions */
+    --color-outline: #ffffff !important;
+    --color-outline-variant: #ffffff !important;
+  }
+
+  .high-contrast body {
+    background-image: none !important; /* Disable noise & grid for accessibility */
+    background-color: #000000 !important;
+    color: #ffffff !important;
+  }
+
+  /* High Contrast Highlighter Override: stark yellow text and underline instead of background fill */
+  .high-contrast .kitsch-highlighter {
+    background: none !important;
+    padding: 0 !important;
+    color: #ffff00 !important; /* High contrast yellow text */
+    text-decoration: underline !important; /* Stark underline */
+    text-decoration-color: #ffff00 !important;
+  }
+
+  /* High Contrast Masking Tape Override: neat yellow border on black bg, straight layout for maximum readability */
+  .high-contrast .kitsch-masking-tape {
+    background-color: #000000 !important;
+    color: #ffff00 !important;
+    border: 1.5px solid #ffff00 !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  .high-contrast .sticker-shadow {
+    box-shadow: none !important; /* Remove kitsch shadows for neatness */
+  }
+
+  /* Reset rotations for low-vision readability */
+  .high-contrast .kitsch-rotation-1,
+  .high-contrast .kitsch-rotation-2,
+  .high-contrast .kitsch-rotation-3 {
+    transform: none !important;
+  }
+
+  /* Border-2 stark outline on all cards & inputs */
+  .high-contrast .rounded-2xl,
+  .high-contrast .rounded-xl {
+    border: 2px solid #ffffff !important;
+    background-color: #000000 !important;
+  }
+
+  .high-contrast .kitsch-bg-lavender,
+  .high-contrast .kitsch-bg-teal,
+  .high-contrast .kitsch-bg-lemon {
+    background-color: #000000 !important;
+    border: 2px solid #ffffff !important;
+  }
+
+  /* Text input fields and textareas */
+  .high-contrast input[type="text"],
+  .high-contrast textarea {
+    background-color: #111111 !important;
+    border: 1.5px solid #ffffff !important;
+    color: #ffffff !important;
+    border-radius: 6px !important;
+  }
+
+  .high-contrast input[type="text"]::placeholder,
+  .high-contrast textarea::placeholder {
+    color: #aaaaaa !important;
+  }
+
+  .high-contrast input[type="text"]:focus,
+  .high-contrast textarea:focus {
+    border-color: #ffff00 !important;
+    outline: 2.5px solid #ffff00 !important;
+  }
+
+  /* Keyboard Navigation Focus Rings */
+  .high-contrast button:focus,
+  .high-contrast a:focus,
+  .high-contrast div[role="button"]:focus {
+    outline: 3px solid #ffff00 !important;
+    outline-offset: 2px !important;
+  }
+
+  /* Slider Styling in High Contrast Mode */
+  .high-contrast .kitsch-slider {
+    background: #444444 !important;
+    height: 6px !important;
+  }
+
+  .high-contrast .kitsch-slider::-webkit-slider-thumb {
+    background: #ffff00 !important;
+    width: 18px !important;
+    height: 18px !important;
+    border: 2.5px solid #ffffff !important;
+  }
+
+  .high-contrast .kitsch-slider::-moz-range-thumb {
+    background: #ffff00 !important;
+    width: 18px !important;
+    height: 18px !important;
+    border: 2.5px solid #ffffff !important;
+  }
+
+  /* High Contrast Save Button */
+  .high-contrast button.bg-\[\#625981\] {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border: 2.5px solid #ffff00 !important;
+  }
+}
+
+/* Custom Slider Styling to match mockup screen.png */
+.kitsch-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: #efeeeb;
+  border-radius: 9999px;
+  outline: none;
+}
+
+.dark .kitsch-slider {
+  background: #444744;
+}
+
+.kitsch-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #9d96bd; /* Lighter lavender for dark mode visibility */
+  cursor: pointer;
+  box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 0.1s ease;
+}
+
+.kitsch-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.kitsch-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: none;
+  border-radius: 9999px;
+  background: #9d96bd;
+  cursor: pointer;
+  box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 0.1s ease;
+}
+
+.kitsch-slider::-moz-range-thumb:hover {
+  transform: scale(1.2);
+}
+
+/* Height-based responsive adjustments for smaller laptop screens (under 900px height) */
+@media (max-height: 900px) {
+  main.py-lg {
+    padding-top: 1.5rem !important; /* py-md (24px) instead of 48px */
+    padding-bottom: 0.5rem !important;
+  }
+  section.mb-lg {
+    margin-bottom: 1.25rem !important; /* ~20px instead of 48px */
+  }
+  .wavy-divider.mb-lg {
+    margin-bottom: 1.25rem !important;
+  }
+  .gap-gutter {
+    gap: 1rem !important; /* 16px gap instead of 24px */
+  }
+
+  /* Make Polaroid plant photo slightly more compact to save vertical space */
+  .w-44.h-56 {
+    width: 9rem !important; /* w-36 (144px) */
+    height: 12rem !important; /* h-48 (192px) */
+  }
+  img.h-36 {
+    height: 7rem !important; /* h-28 (112px) */
+  }
+
+  /* Compact the Galaxy bubble chart height */
+  .min-h-\[300px\] {
+    min-height: 220px !important;
+  }
+}
